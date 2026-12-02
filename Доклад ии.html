@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Использование техник работы с искусственным интеллектом в деятельности педагога изобразительного искусства</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@400;500;600;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f7f3ea;
+  --ink:#1c1b1a;
+  --muted:#6b655c;
+  --accent:#ff4d2e;
+  --accent-soft:#ffe0d8;
+  --teal:#2a9d8f;
+  --teal-soft:#d9efec;
+  --yellow:#ffd166;
+  --yellow-soft:#fff3cf;
+  --line:#ddd3c1;
+  --max:1120px;
+  --r:14px;
+  --shadow:4px 4px 0 var(--ink);
+  --shadow-sm:3px 3px 0 var(--ink);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  background:
+    radial-gradient(circle at 1px 1px, rgba(28,27,26,.06) 1px, transparent 0) 0 0/22px 22px,
+    var(--paper);
+  color:var(--ink);
+  font-size:17px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--teal);text-underline-offset:3px}
+a:hover{color:var(--accent)}
+::selection{background:var(--yellow);color:var(--ink)}
+.page{max-width:var(--max);margin:0 auto;padding:0 22px 80px}
+
+/* ---------- HERO ---------- */
+.hero{padding:64px 0 28px;position:relative}
+.hero-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:32px}
+.badge{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  padding:8px 14px;border:2px solid var(--ink);border-radius:999px;background:var(--yellow);
+  box-shadow:var(--shadow-sm);
+}
+.badge::before{content:"✎";font-size:14px}
+h1{
+  font-family:"Unbounded",sans-serif;font-weight:800;
+  font-size:clamp(30px,4.6vw,54px);line-height:1.06;letter-spacing:-.03em;
+  margin:0 0 20px;max-width:1000px;
+}
+h1 .strike{position:relative;display:inline-block}
+h1 .strike::after{
+  content:"";position:absolute;left:-4px;right:-4px;top:54%;height:10px;
+  background:var(--accent);transform:rotate(-2deg);z-index:-1;border-radius:2px;
+}
+h1 em{font-style:normal;color:var(--accent)}
+.hero-sub{
+  font-size:clamp(16px,1.8vw,20px);color:var(--muted);
+  max-width:680px;margin:0;
+}
+
+/* ---------- NAV ---------- */
+.nav-wrap{
+  position:sticky;top:0;z-index:40;background:rgba(247,243,234,.94);
+  backdrop-filter:blur(12px);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);
+  margin:32px -22px 0;padding:0 22px;
+}
+.nav{max-width:var(--max);margin:0 auto;display:flex;gap:2px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{
+  flex:0 0 auto;padding:7px 14px;color:var(--ink);text-decoration:none;
+  font-size:14px;font-weight:600;border-radius:999px;white-space:nowrap;transition:.15s;
+}
+.nav a:hover{background:var(--accent-soft)}
+.nav a.is-active{background:var(--ink);color:var(--paper)}
+
+/* ---------- SECTIONS ---------- */
+section{padding:56px 0;border-bottom:2px dashed var(--line)}
+section:last-of-type{border-bottom:none}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.sec-num{
+  font-family:"Unbounded",sans-serif;font-weight:800;font-size:14px;
+  background:var(--ink);color:var(--yellow);padding:5px 12px;border-radius:999px;
+  letter-spacing:.05em;
+}
+h2{
+  font-family:"Unbounded",sans-serif;font-weight:800;
+  font-size:clamp(24px,3.4vw,40px);line-height:1.08;letter-spacing:-.02em;
+  margin:0;
+}
+h3{font-family:"Unbounded",sans-serif;font-weight:600;font-size:20px;margin:0 0 10px;line-height:1.2}
+.lead{font-size:19px;line-height:1.55;color:var(--muted);max-width:760px;margin:0 0 18px}
+p{max-width:800px;margin:0 0 12px}
+p:last-child{margin-bottom:0}
+.muted{color:var(--muted)}
+
+/* ---------- STICKERS (тезисы) ---------- */
+.stickers{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:8px}
+@media(max-width:960px){.stickers{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.stickers{grid-template-columns:1fr}}
+.sticker{
+  background:#fff;border:2px solid var(--ink);border-radius:var(--r);
+  padding:18px 18px 16px;box-shadow:var(--shadow-sm);position:relative;
+  transition:.15s;
+}
+.sticker:nth-child(1){transform:rotate(-1.5deg)}
+.sticker:nth-child(2){transform:rotate(1deg);background:var(--yellow-soft)}
+.sticker:nth-child(3){transform:rotate(-.8deg);background:var(--teal-soft)}
+.sticker:nth-child(4){transform:rotate(1.4deg);background:var(--accent-soft)}
+.sticker:hover{transform:rotate(0) translateY(-3px)}
+.sticker-num{
+  font-family:"Unbounded",sans-serif;font-weight:800;font-size:13px;
+  color:var(--accent);letter-spacing:.1em;margin-bottom:6px;display:block;
+}
+.sticker h4{font-family:"Unbounded",sans-serif;font-weight:600;font-size:17px;margin:0 0 8px;line-height:1.2}
+.sticker p{font-size:14.5px;margin:0;color:var(--ink)}
+.sticker .tape{
+  position:absolute;top:-10px;left:50%;transform:translateX(-50%) rotate(-3deg);
+  width:70px;height:20px;background:rgba(255,209,102,.7);
+  border:1px solid rgba(28,27,26,.15);
+}
+
+/* ---------- CONSTRUCTOR ---------- */
+.constructor{
+  background:#fff;border:2px solid var(--ink);border-radius:var(--r);
+  box-shadow:var(--shadow);padding:26px;margin-top:8px;
+}
+.c-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.c-label{
+  font-family:"Unbounded",sans-serif;font-weight:600;font-size:12px;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  display:block;margin-bottom:8px;
+}
+.c-opt{
+  appearance:none;border:2px solid var(--ink);background:#fff;color:var(--ink);
+  border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;font-weight:600;
+  cursor:pointer;transition:.12s;
+}
+.c-opt:hover{background:var(--yellow-soft)}
+.c-opt.is-active{background:var(--ink);color:var(--yellow)}
+.c-preview{
+  background:var(--ink);color:#f5efe5;border-radius:12px;padding:18px 20px;
+  font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;
+  font-size:14.5px;line-height:1.65;margin-top:8px;position:relative;
+}
+.c-preview::before{
+  content:"ПРОМПТ";position:absolute;top:8px;right:14px;
+  font-family:"Manrope",sans-serif;font-size:9px;letter-spacing:.2em;
+  color:var(--yellow);font-weight:800;
+}
+.c-preview .ph{color:var(--yellow)}
+.c-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+
+/* ---------- BUTTONS ---------- */
+.btn{
+  appearance:none;border:2px solid var(--ink);background:#fff;color:var(--ink);
+  border-radius:999px;padding:12px 22px;font:inherit;font-size:15px;font-weight:700;
+  cursor:pointer;transition:.15s;display:inline-flex;align-items:center;gap:8px;
+  text-decoration:none;box-shadow:var(--shadow-sm);
+}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+.btn:active{transform:translate(0,0);box-shadow:2px 2px 0 var(--ink)}
+.btn--accent{background:var(--accent);color:#fff}
+.btn--accent:hover{background:#e63d1f}
+.btn--yellow{background:var(--yellow)}
+.btn--teal{background:var(--teal);color:#fff}
+.btn--sm{padding:8px 16px;font-size:14px;box-shadow:2px 2px 0 var(--ink)}
+
+/* ---------- TOOLS ---------- */
+.tools-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
+@media(max-width:860px){.tools-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.tools-grid{grid-template-columns:1fr}}
+.flip{perspective:900px;height:210px;cursor:pointer}
+.flip-inner{
+  position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.4,.2,.2,1);
+  transform-style:preserve-3d;
+}
+.flip.is-flipped .flip-inner{transform:rotateY(180deg)}
+.flip-face{
+  position:absolute;inset:0;backface-visibility:hidden;
+  border:2px solid var(--ink);border-radius:var(--r);padding:18px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  box-shadow:var(--shadow-sm);
+}
+.flip-front{background:#fff}
+.flip-back{background:var(--ink);color:#f5efe5;transform:rotateY(180deg)}
+.flip-front h4{font-family:"Unbounded",sans-serif;font-weight:600;font-size:16px;margin:10px 0 6px;line-height:1.2}
+.flip-front .hint{font-family:"Caveat",cursive;font-size:18px;color:var(--muted)}
+.flip-back p{font-size:13.5px;margin:0 0 10px;line-height:1.5}
+.flip-back a{color:var(--yellow);font-weight:700;font-size:13px;text-decoration:none;border-bottom:1px dashed currentColor;align-self:flex-start}
+.flip-back a:hover{color:#fff}
+
+.brand{
+  width:40px;height:40px;border-radius:10px;
+  display:grid;place-items:center;
+  font-family:"Unbounded",sans-serif;font-weight:800;font-size:18px;
+  color:#fff;background:var(--b,#1c1b1a);
+  border:2px solid var(--ink);
+  box-shadow:2px 2px 0 var(--ink);
+}
+
+.tool-top{display:flex;align-items:center;gap:12px}
+.tool-top .meta{flex:1;min-width:0}
+
+/* ---------- CALLOUT ---------- */
+.callout{
+  border:2px solid var(--ink);border-radius:var(--r);padding:22px 24px;
+  background:var(--yellow-soft);box-shadow:var(--shadow-sm);margin-top:18px;max-width:820px;
+  position:relative;
+}
+.callout__label{
+  font-family:"Unbounded",sans-serif;font-weight:800;font-size:11px;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  margin-bottom:8px;display:inline-flex;align-items:center;gap:6px;
+}
+.callout__label::before{content:"↻";font-size:14px}
+.callout p:last-child{margin-bottom:0}
+.callout__quote{
+  margin:14px 0;
+  padding:16px 20px;
+  background:#fff;
+  border-left:4px solid var(--accent);
+  border-radius:0 8px 8px 0;
+  font-family:"Unbounded",sans-serif;
+  font-weight:600;
+  font-size:17px;
+  line-height:1.4;
+  color:var(--ink);
+}
+.callout__quote em{color:var(--accent);font-style:normal}
+
+/* ---------- EXAMPLE LINK ---------- */
+.example-link{
+  display:flex;gap:18px;align-items:center;flex-wrap:wrap;
+  margin-top:18px;padding:18px 20px;background:#fff;
+  border:2px solid var(--ink);border-radius:var(--r);
+  box-shadow:var(--shadow-sm);max-width:820px;
+  transition:.15s;text-decoration:none;color:var(--ink);
+}
+.example-link:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink);color:var(--ink)}
+.example-link__icon{
+  width:52px;height:52px;flex:0 0 auto;display:grid;place-items:center;
+  border:2px solid var(--ink);border-radius:12px;background:var(--yellow-soft);
+}
+.example-link__icon svg{width:28px;height:28px}
+.example-link__body{flex:1;min-width:220px}
+.example-link__label{
+  font-family:"Unbounded",sans-serif;font-weight:800;font-size:10.5px;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--accent);
+  margin-bottom:4px;
+}
+.example-link__title{
+  font-family:"Unbounded",sans-serif;font-weight:600;font-size:16px;
+  line-height:1.25;margin:0 0 4px;
+}
+.example-link__desc{font-size:13.5px;color:var(--muted);margin:0;line-height:1.5}
+.example-link__go{
+  font-family:"Unbounded",sans-serif;font-weight:600;font-size:13px;
+  color:var(--teal);white-space:nowrap;
+  border-bottom:1px dashed currentColor;
+}
+.example-link:hover .example-link__go{color:var(--accent)}
+
+/* ---------- IMAGES / USE CASES ---------- */
+.use-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:12px;
+}
+@media(max-width:900px){.use-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.use-grid{grid-template-columns:1fr}}
+.use{
+  background:#fff;border:2px solid var(--ink);border-radius:var(--r);
+  padding:18px;box-shadow:var(--shadow-sm);transition:.15s;
+}
+.use:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+.use-icon{
+  width:48px;height:48px;display:grid;place-items:center;
+  border:2px solid var(--ink);border-radius:10px;
+  background:var(--yellow-soft);margin-bottom:12px;
+}
+.use-icon svg{width:28px;height:28px}
+.use:nth-child(2) .use-icon{background:var(--teal-soft)}
+.use:nth-child(3) .use-icon{background:var(--accent-soft)}
+.use:nth-child(4) .use-icon{background:var(--yellow-soft)}
+.use:nth-child(5) .use-icon{background:var(--teal-soft)}
+.use:nth-child(6) .use-icon{background:var(--accent-soft)}
+.use h4{font-family:"Unbounded",sans-serif;font-weight:600;font-size:16px;margin:0 0 6px;line-height:1.2}
+.use p{font-size:14px;color:var(--muted);margin:0;line-height:1.5}
+
+/* ---------- QR ---------- */
+.qr-row{
+  display:flex;gap:28px;align-items:center;flex-wrap:wrap;margin-top:8px;
+}
+.qr-box{
+  width:200px;height:200px;display:grid;place-items:center;
+  background:#fff;border:2px solid var(--ink);border-radius:var(--r);
+  padding:12px;box-shadow:var(--shadow);overflow:hidden;flex:0 0 auto;
+}
+.qr-box img,.qr-box canvas{display:block;max-width:100%;height:auto}
+.qr-warning{font-size:13px;color:var(--muted);text-align:center;padding:8px;line-height:1.5}
+.qr-side{flex:1;min-width:220px}
+.url-line{
+  display:block;margin:0 0 12px;padding:12px 14px;background:#fff;
+  border:2px solid var(--ink);border-radius:10px;
+  font-family:ui-monospace,Consolas,monospace;font-size:13px;
+  word-break:break-all;box-shadow:2px 2px 0 var(--ink);
+}
+
+/* ---------- SCENE (final) ---------- */
+.scene-final{
+  padding:56px 0 20px;border-top:2px dashed var(--line);
+  display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;
+}
+@media(max-width:820px){.scene-final{grid-template-columns:1fr}}
+.scene-copy h2{
+  font-family:"Unbounded",sans-serif;font-weight:800;
+  font-size:clamp(24px,3.4vw,40px);line-height:1.08;letter-spacing:-.02em;
+  margin:0 0 14px;
+}
+.scene-copy p{color:var(--muted);font-size:17px;max-width:none}
+.scene-wrap{
+  position:relative;background:#fff;border:2px solid var(--ink);border-radius:var(--r);
+  box-shadow:var(--shadow);padding:18px 18px 64px;overflow:hidden;cursor:pointer;
+  transition:transform .15s;
+}
+.scene-wrap:hover{transform:translate(-2px,-2px)}
+.scene-wrap:active{transform:translate(0,0)}
+.scene{width:100%;height:auto;display:block}
+.scene-label{
+  position:absolute;bottom:14px;left:50%;
+  transform:translateX(-50%) rotate(-1.5deg);
+  font-family:"Caveat",cursive;font-weight:700;
+  font-size:24px;line-height:1.15;
+  color:var(--ink);text-align:center;
+  padding:8px 18px;
+  background:var(--yellow);
+  border:2px solid var(--ink);
+  border-radius:999px;
+  box-shadow:3px 3px 0 var(--ink);
+  pointer-events:none;
+  white-space:nowrap;max-width:calc(100% - 24px);
+  transition:transform .2s ease, background .2s ease, color .2s ease;
+}
+.scene-wrap:hover .scene-label{transform:translateX(-50%) rotate(0) scale(1.04)}
+.scene-label.is-flash{
+  background:var(--accent);
+  color:#fff;
+  animation:labelPop .45s ease;
+}
+@keyframes labelPop{
+  0%{transform:translateX(-50%) scale(0.85);}
+  55%{transform:translateX(-50%) scale(1.12) rotate(-2deg);}
+  100%{transform:translateX(-50%) scale(1) rotate(-1.5deg);}
+}
+.spark{opacity:0;transform-origin:center}
+.scene.attack .pencil-arm{animation:swing .45s ease}
+.scene.attack .robot{animation:shake .45s ease}
+.scene.attack .spark{animation:spark .6s ease}
+@keyframes swing{
+  0%{transform:rotate(0)}
+  40%{transform:rotate(-28deg)}
+  100%{transform:rotate(0)}
+}
+@keyframes shake{
+  0%,100%{transform:translateX(0)}
+  20%{transform:translateX(-6px) rotate(-3deg)}
+  50%{transform:translateX(6px) rotate(3deg)}
+  80%{transform:translateX(-3px)}
+}
+@keyframes spark{
+  0%{opacity:0;transform:scale(.3)}
+  40%{opacity:1;transform:scale(1.2)}
+  100%{opacity:0;transform:scale(1.6)}
+}
+
+/* ---------- FOOTER ---------- */
+footer{
+  margin-top:40px;padding-top:28px;border-top:2px solid var(--ink);
+  display:flex;justify-content:flex-end;align-items:baseline;flex-wrap:wrap;gap:14px;
+  font-size:14px;color:var(--muted);
+}
+
+/* ---------- TOAST ---------- */
+.toast-stack{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.toast{
+  background:var(--ink);color:var(--paper);padding:12px 20px;border-radius:999px;
+  font-size:14px;font-weight:600;box-shadow:0 12px 32px rgba(0,0,0,.25);
+  border:2px solid var(--yellow);display:inline-flex;align-items:center;gap:10px;
+  animation:tin .3s ease,tout .3s ease 3.7s forwards;max-width:calc(100vw - 40px);text-align:center;
+}
+.toast::before{content:"✎";color:var(--yellow);font-size:16px}
+@keyframes tin{from{opacity:0;transform:translateY(20px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes tout{to{opacity:0;transform:translateY(10px) scale(.95)}}
+
+@media(max-width:560px){
+  .scene-label{font-size:18px;padding:6px 14px;bottom:10px;}
+}
+
+@media print{
+  body{background:#fff}
+  .nav-wrap,.btn,.c-actions,.toast-stack{display:none!important}
+  section{break-inside:avoid}
+  .scene-wrap,.constructor,.flip,.sticker,.use,.callout,.example-link{box-shadow:none}
+}
+</style>
+</head>
+<body>
+<main class="page">
+
+  <header class="hero">
+    <div class="hero-top"></div>
+    <h1>Использование техник работы с искусственным интеллектом в деятельности педагога изобразительного искусства</h1>
+    <p class="hero-sub">Что делегировать нейросети, а что — только человеку.</p>
+  </header>
+
+  <div class="nav-wrap">
+    <nav class="nav" id="nav" aria-label="Навигация">
+      <a href="#theses">Тезисы</a>
+      <a href="#constructor">Конструктор</a>
+      <a href="#tools">Инструменты</a>
+      <a href="#html">HTML-пособие</a>
+      <a href="#images">Картинки в классе</a>
+      <a href="#qr">QR</a>
+    </nav>
+  </div>
+
+  <!-- THESES -->
+  <section id="theses">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <h2>Основные тезисы</h2>
+    </div>
+    <div class="stickers">
+      <div class="sticker"><span class="tape"></span>
+        <span class="sticker-num">ТЕЗИС 1</span>
+        <h4>ИИ — стажёр, не автор</h4>
+        <p>Ставим ТЗ, проверяем результат. Без ТЗ и проверки — не помощник, а генератор мусора.</p>
+      </div>
+      <div class="sticker">
+        <span class="sticker-num">ТЕЗИС 2</span>
+        <h4>Бездумно — вредно</h4>
+        <p>Но это про любой инструмент: проектор, кисть, карандаш. Проблема не в ИИ, а в отсутствии головы.</p>
+      </div>
+      <div class="sticker">
+        <span class="sticker-num">ТЕЗИС 3</span>
+        <h4>«Придумай что-нибудь» — ок</h4>
+        <p>Как разгон идеи, как старт для штурма. Плохо — принимать первый ответ за готовый план.</p>
+      </div>
+      <div class="sticker">
+        <span class="sticker-num">ТЕЗИС 4</span>
+        <h4>Глаза специалиста</h4>
+        <p>ИИ не видит, не чувствует материал, не понимает методической цели. Видите вы. Он — только черновик.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONSTRUCTOR -->
+  <section id="constructor">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <h2>Конструктор промпта</h2>
+    </div>
+    <p class="lead">Выберите уровень, тему и формат — получите готовый текст. Простой Zero-shot, собранный руками.</p>
+
+    <div class="constructor">
+      <div>
+        <span class="c-label">Уровень</span>
+        <div class="c-row" data-group="grade">
+          <button class="c-opt" data-val="для младших классов">Младшие классы</button>
+          <button class="c-opt is-active" data-val="для средних классов">Средние классы</button>
+          <button class="c-opt" data-val="для старших классов">Старшие классы</button>
+          <button class="c-opt" data-val="для студентов колледжа / предпрофессионального образования">Колледж / предпроф</button>
+        </div>
+      </div>
+      <div>
+        <span class="c-label">Тема</span>
+        <div class="c-row" data-group="topic">
+          <button class="c-opt is-active" data-val="«Контраст тёплых и холодных цветов»">Контраст цветов</button>
+          <button class="c-opt" data-val="«Линейная перспектива»">Линейная перспектива</button>
+          <button class="c-opt" data-val="«Воздушная перспектива»">Воздушная перспектива</button>
+          <button class="c-opt" data-val="«Светотень и объём»">Светотень</button>
+          <button class="c-opt" data-val="«Народная роспись»">Народная роспись</button>
+        </div>
+      </div>
+      <div>
+        <span class="c-label">Формат</span>
+        <div class="c-row" data-group="format">
+          <button class="c-opt is-active" data-val="цель, инструкция для ученика и 3 критерия оценки">Задание + критерии</button>
+          <button class="c-opt" data-val="план фрагмента урока на 20 минут">План фрагмента</button>
+          <button class="c-opt" data-val="5 вопросов для рефлексии в конце занятия">Вопросы для рефлексии</button>
+          <button class="c-opt" data-val="описание творческого упражнения на 10 минут">Упражнение</button>
+        </div>
+      </div>
+
+      <div class="c-preview" id="c-preview"></div>
+      <div class="c-actions">
+        <button class="btn btn--accent btn--sm" onclick="copyPrompt(this)">Скопировать промпт</button>
+        <button class="btn btn--sm" onclick="randomizePrompt()">🎲 Случайный</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOOLS -->
+  <section id="tools">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <h2>Инструменты</h2>
+    </div>
+    <p class="lead">Нажмите на карточку — она перевернётся. На обороте — что это и ссылка.</p>
+
+    <div class="tools-grid">
+      <div class="flip" tabindex="0" role="button" aria-label="GigaChat">
+        <div class="flip-inner">
+          <div class="flip-face flip-front">
+            <div class="tool-top">
+              <div class="brand" style="--b:#21A038">G</div>
+              <div class="meta">
+                <h4>GigaChat</h4>
+                <div class="muted" style="font-size:12px;">Сбер</div>
+              </div>
+            </div>
+            <div class="hint">нажми →</div>
+          </div>
+          <div class="flip-face flip-back">
+            <p>Тексты, PDF/Word, российский школьный контекст, картинки и короткие ролики.</p>
+            <a href="https://giga.chat/" target="_blank" rel="noopener noreferrer">giga.chat ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip" tabindex="0" role="button" aria-label="Алиса AI">
+        <div class="flip-inner">
+          <div class="flip-face flip-front">
+            <div class="tool-top">
+              <div class="brand" style="--b:#FC3F1D">A</div>
+              <div class="meta">
+                <h4>Алиса AI</h4>
+                <div class="muted" style="font-size:12px;">Яндекс</div>
+              </div>
+            </div>
+            <div class="hint">нажми →</div>
+          </div>
+          <div class="flip-face flip-back">
+            <p>Браузер и поиск, пересказ страниц и видео, файлы и таблицы, свежие факты со ссылками.</p>
+            <a href="https://alice.yandex.ru/" target="_blank" rel="noopener noreferrer">alice.yandex.ru ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip" tabindex="0" role="button" aria-label="Qwen">
+        <div class="flip-inner">
+          <div class="flip-face flip-front">
+            <div class="tool-top">
+              <div class="brand" style="--b:#615CED">Q</div>
+              <div class="meta">
+                <h4>Qwen</h4>
+                <div class="muted" style="font-size:12px;">Alibaba</div>
+              </div>
+            </div>
+            <div class="hint">нажми →</div>
+          </div>
+          <div class="flip-face flip-back">
+            <p>Artifacts запускает HTML прямо в браузере. Распознаёт фото и схемы. Удобен для мини-пособий.</p>
+            <a href="https://chat.qwen.ai/" target="_blank" rel="noopener noreferrer">chat.qwen.ai ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip" tabindex="0" role="button" aria-label="Шедеврум">
+        <div class="flip-inner">
+          <div class="flip-face flip-front">
+            <div class="tool-top">
+              <div class="brand" style="--b:#FF5A00">Ш</div>
+              <div class="meta">
+                <h4>Шедеврум</h4>
+                <div class="muted" style="font-size:12px;">Яндекс</div>
+              </div>
+            </div>
+            <div class="hint">нажми →</div>
+          </div>
+          <div class="flip-face flip-back">
+            <p>Картинки и клипы по русским промптам, лента для подсмотра удачных запросов.</p>
+            <a href="https://shedevrum.ai/" target="_blank" rel="noopener noreferrer">shedevrum.ai ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip" tabindex="0" role="button" aria-label="Kandinsky">
+        <div class="flip-inner">
+          <div class="flip-face flip-front">
+            <div class="tool-top">
+              <div class="brand" style="--b:#4A90E2">K</div>
+              <div class="meta">
+                <h4>Kandinsky</h4>
+                <div class="muted" style="font-size:12px;">Сбер · Fusion Brain</div>
+              </div>
+            </div>
+            <div class="hint">нажми →</div>
+          </div>
+          <div class="flip-face flip-back">
+            <p>Бесплатная генерация на русском, перенос стиля, дорисовка краёв, замена объектов.</p>
+            <a href="https://fusionbrain.ai/" target="_blank" rel="noopener noreferrer">fusionbrain.ai ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip" tabindex="0" role="button" aria-label="DeepSeek">
+        <div class="flip-inner">
+          <div class="flip-face flip-front">
+            <div class="tool-top">
+              <div class="brand" style="--b:#4D6BFE">D</div>
+              <div class="meta">
+                <h4>DeepSeek</h4>
+                <div class="muted" style="font-size:12px;">DeepSeek</div>
+              </div>
+            </div>
+            <div class="hint">нажми →</div>
+          </div>
+          <div class="flip-face flip-back">
+            <p>Сильная логика, структура и вёрстка. Хорош для HTML-пособий и сложных текстов.</p>
+            <a href="https://chat.deepseek.com/" target="_blank" rel="noopener noreferrer">chat.deepseek.com ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HTML -->
+  <section id="html">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <h2>HTML-пособие</h2>
+    </div>
+    <p>Педагог без программирования просит нейросеть написать один HTML-файл под тему урока. Открывается в любом браузере, в том числе на интерактивной доске без интернета.</p>
+
+    <div class="callout">
+      <div class="callout__label">То, что вы видите на экране</div>
+      <p>Эта страница — и есть такой пример. Один файл, без установки, без аккаунта. Конструктор промпта, переворачивающиеся карточки, встроенные SVG-иллюстрации — всё это тот же приём. Педагог может так же собрать тест, карточки-перевёртыши или мини-справочник по своей теме.</p>
+    </div>
+
+    <a class="example-link" href="https://harmonious-palmier-d7d8f4.netlify.app" target="_blank" rel="noopener noreferrer">
+      <div class="example-link__icon">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="6" y="8" width="36" height="32" rx="3"/>
+          <line x1="6" y1="16" x2="42" y2="16"/>
+          <circle cx="11" cy="12" r="1.2" fill="currentColor"/>
+          <circle cx="15" cy="12" r="1.2" fill="currentColor"/>
+          <circle cx="19" cy="12" r="1.2" fill="currentColor"/>
+          <line x1="13" y1="24" x2="35" y2="24"/>
+          <line x1="13" y1="30" x2="28" y2="30"/>
+          <polyline points="31,34 35,30 31,26" />
+        </svg>
+      </div>
+      <div class="example-link__body">
+        <div class="example-link__label">Пример</div>
+        <h4 class="example-link__title">Интерактивный урок по черчению</h4>
+        <p class="example-link__desc">Собранный с помощью ИИ HTML-файл: открывается в браузере, работает без интернета.</p>
+      </div>
+      <span class="example-link__go">Открыть ↗</span>
+    </a>
+  </section>
+
+  <!-- IMAGES / USE CASES -->
+  <section id="images">
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <h2>Сгенерированные картинки в классе</h2>
+    </div>
+    <p class="lead">Речь не о том, чтобы ученики срисовывали нейросеть. Речь о шести рабочих сценариях, где генерация помогает уроку.</p>
+
+    <div class="use-grid">
+      <div class="use">
+        <div class="use-icon">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="8" y="10" width="32" height="28" rx="3"/>
+            <line x1="13" y1="18" x2="30" y2="18"/>
+            <line x1="13" y1="24" x2="35" y2="24"/>
+            <line x1="13" y1="30" x2="24" y2="30"/>
+          </svg>
+        </div>
+        <h4>Иллюстрация к карточке-заданию</h4>
+        <p>Быстрый визуальный пример к тексту задания. Не для срисовывания, а для понимания, о чём речь.</p>
+      </div>
+
+      <div class="use">
+        <div class="use-icon">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="21" cy="21" r="12"/>
+            <circle cx="21" cy="21" r="5"/>
+            <circle cx="21" cy="21" r="1.5" fill="currentColor"/>
+            <line x1="30" y1="30" x2="40" y2="40" stroke-width="3"/>
+          </svg>
+        </div>
+        <h4>Тренажёр насмотренности</h4>
+        <p>Показать классу генерацию и дать задачу: «найдите 5 ошибок в светотени, перспективе, историческом костюме».</p>
+      </div>
+
+      <div class="use">
+        <div class="use-icon">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="14" width="15" height="20" rx="2"/>
+            <rect x="28" y="14" width="15" height="20" rx="2"/>
+            <line x1="22" y1="24" x2="26" y2="24"/>
+            <polyline points="25,22 27,24 25,26"/>
+          </svg>
+        </div>
+        <h4>Материал для сравнения</h4>
+        <p>Поставить рядом генерацию и реальное произведение: что модель не уловила, где ошиблась в цвете, свете, композиции.</p>
+      </div>
+
+      <div class="use">
+        <div class="use-icon">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 12 h28 a4 4 0 0 1 4 4 v16 a4 4 0 0 1 -4 4 h-16 l-8 8 v-8 h-4 a4 4 0 0 1 -4 -4 v-16 a4 4 0 0 1 4 -4 z"/>
+            <path d="M20 20 q3 -4 6 -1 q3 2 0 5 l-3 2" stroke-linecap="round"/>
+            <circle cx="23" cy="30" r="1.5" fill="currentColor"/>
+          </svg>
+        </div>
+        <h4>Отправная точка для обсуждения</h4>
+        <p>«Что здесь не так и почему?» — работа с критическим мышлением через разбор готовой картинки.</p>
+      </div>
+
+      <div class="use">
+        <div class="use-icon">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="24" cy="25" rx="16" ry="14"/>
+            <circle cx="17" cy="21" r="2" fill="currentColor"/>
+            <circle cx="26" cy="18" r="2" fill="currentColor"/>
+            <circle cx="31" cy="25" r="2" fill="currentColor"/>
+            <circle cx="24" cy="31" r="2" fill="currentColor"/>
+          </svg>
+        </div>
+        <h4>Демонстрация стиля или техники</h4>
+        <p>Показать, как выглядит народная роспись, импрессионизм, графика — до перехода к реальным работам.</p>
+      </div>
+
+      <div class="use">
+        <div class="use-icon">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="12" width="30" height="20" rx="3"/>
+            <path d="M14 42 q10 -6 20 0"/>
+            <polyline points="30,38 34,42 30,44" fill="none"/>
+          </svg>
+        </div>
+        <h4>Карточки-перевёртыши</h4>
+        <p>Сгенерировать серию изображений в одном стиле и сделать из них карточки: лицевая сторона — картинка, обратная — вопрос или факт.</p>
+      </div>
+    </div>
+
+    <div class="callout" style="background:var(--teal-soft);border-left-color:var(--teal);">
+      <div class="callout__label" style="color:var(--teal);">Задание для класса — подробнее</div>
+      <p>Один из самых продуктивных приёмов работы с генерацией — «поиск ошибок». Ученикам показывается сгенерированная картинка, и даётся задача:</p>
+      <div class="callout__quote">
+        «Найдите здесь <em>5 ошибок</em> в светотени, перспективе или историческом костюме».
+      </div>
+      <p>Что это даёт: ученик перестаёт быть пассивным зрителем и превращается в эксперта. Он учится видеть: где тень падает не по направлению света, где линия горизонта «плывёт», где рукав камзола скроен не по эпохе. ИИ здесь — не источник истины, а материал для разбора.</p>
+      <p>Бонус: на такой задаче хорошо видно, что нейросеть — это не «волшебная кнопка», а инструмент, который ошибается предсказуемо и интересно.</p>
+    </div>
+  </section>
+
+  <!-- QR -->
+  <section id="qr">
+    <div class="sec-head">
+      <span class="sec-num">06</span>
+      <h2>QR на эту страницу</h2>
+    </div>
+    <div class="qr-row">
+      <div class="qr-box" id="qr-box" aria-label="QR-код на страницу"></div>
+      <div class="qr-side">
+        <code class="url-line" id="page-url">—</code>
+        <button class="btn btn--teal btn--sm" onclick="copyLink(this)">Скопировать ссылку</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE FINAL -->
+  <section class="scene-final" style="border-top:2px dashed var(--line);border-bottom:none;">
+    <div class="scene-copy">
+      <h2>Карандаш против нейросети</h2>
+      <p>Кликните по картинке. И помните: карандаш видит, робот — нет. Но робот за десять секунд накидывает тридцать вариантов. Работает связка, а не кто-то один.</p>
+    </div>
+    <div class="scene-wrap" id="scene-wrap" title="Нажми — карандаш атакует">
+      <svg class="scene" id="scene" viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg" aria-label="Карандаш против робота">
+        <circle cx="60" cy="50" r="30" fill="#ffe0d8" opacity=".7"/>
+        <circle cx="340" cy="200" r="38" fill="#d9efec" opacity=".7"/>
+        <circle cx="300" cy="60" r="18" fill="#fff3cf" opacity=".9"/>
+
+        <g class="robot" transform="translate(255,90)">
+          <line x1="35" y1="-18" x2="35" y2="-38" stroke="#1c1b1a" stroke-width="3"/>
+          <circle cx="35" cy="-44" r="5" fill="#ff4d2e"/>
+          <rect x="0" y="-18" width="70" height="58" rx="10" fill="#fff" stroke="#1c1b1a" stroke-width="3"/>
+          <rect x="12" y="-4" width="46" height="20" rx="6" fill="#1c1b1a"/>
+          <circle cx="24" cy="6" r="4" fill="#ffd166"/>
+          <circle cx="46" cy="6" r="4" fill="#ffd166"/>
+          <line x1="18" y1="24" x2="52" y2="24" stroke="#1c1b1a" stroke-width="2.5" stroke-dasharray="3 4"/>
+          <rect x="-6" y="46" width="82" height="40" rx="8" fill="#d9efec" stroke="#1c1b1a" stroke-width="3"/>
+          <line x1="18" y1="86" x2="14" y2="108" stroke="#1c1b1a" stroke-width="3"/>
+          <line x1="52" y1="86" x2="56" y2="108" stroke="#1c1b1a" stroke-width="3"/>
+          <line x1="70" y1="56" x2="92" y2="70" stroke="#1c1b1a" stroke-width="3"/>
+          <circle cx="95" cy="72" r="5" fill="#fff" stroke="#1c1b1a" stroke-width="2.5"/>
+        </g>
+
+        <g transform="translate(90,120)">
+          <g class="pencil-arm" style="transform-origin: 90px 20px;">
+            <g transform="rotate(-18 40 20)">
+              <rect x="0" y="12" width="110" height="18" rx="3" fill="#ffd166" stroke="#1c1b1a" stroke-width="3"/>
+              <polygon points="110,12 132,21 110,30" fill="#f5c99b" stroke="#1c1b1a" stroke-width="3"/>
+              <polygon points="124,18.5 132,21 124,23.5" fill="#1c1b1a"/>
+              <rect x="-8" y="12" width="10" height="18" rx="2" fill="#ff8a7a" stroke="#1c1b1a" stroke-width="3"/>
+              <line x1="20" y1="12" x2="20" y2="30" stroke="#1c1b1a" stroke-width="2" opacity=".35"/>
+              <line x1="40" y1="12" x2="40" y2="30" stroke="#1c1b1a" stroke-width="2" opacity=".35"/>
+              <line x1="60" y1="12" x2="60" y2="30" stroke="#1c1b1a" stroke-width="2" opacity=".35"/>
+              <line x1="80" y1="12" x2="80" y2="30" stroke="#1c1b1a" stroke-width="2" opacity=".35"/>
+            </g>
+          </g>
+        </g>
+
+        <g class="spark" transform="translate(200,105)">
+          <line x1="0" y1="0" x2="18" y2="-12" stroke="#ff4d2e" stroke-width="3" stroke-linecap="round"/>
+          <line x1="0" y1="0" x2="-4" y2="-20" stroke="#ff4d2e" stroke-width="3" stroke-linecap="round"/>
+          <line x1="0" y1="0" x2="22" y2="8" stroke="#ff4d2e" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="0" cy="0" r="4" fill="#ffd166"/>
+        </g>
+      </svg>
+      <div class="scene-label" id="scene-label">нажми на картинку</div>
+    </div>
+  </section>
+
+  <footer>
+    <span>2025</span>
+  </footer>
+
+</main>
+
+<div class="toast-stack" id="toast-stack"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script>
+/* ---------- СЦЕНА ---------- */
+const scene = document.getElementById('scene');
+const sceneWrap = document.getElementById('scene-wrap');
+const sceneLabel = document.getElementById('scene-label');
+const sceneJokes = [
+  'карандаш: «я хотя бы вижу»',
+  'робот: «зато я за 10 секунд»',
+  'ничья. оба требуют ТЗ',
+  'карандаш победил по очкам',
+  'нейросеть ушла думать'
+];
+sceneWrap.addEventListener('click', () => {
+  scene.classList.remove('attack');
+  void scene.offsetWidth;
+  scene.classList.add('attack');
+
+  sceneLabel.textContent = sceneJokes[Math.floor(Math.random() * sceneJokes.length)];
+  sceneLabel.classList.remove('is-flash');
+  void sceneLabel.offsetWidth;
+  sceneLabel.classList.add('is-flash');
+
+  setTimeout(() => sceneLabel.classList.remove('is-flash'), 700);
+  setTimeout(() => scene.classList.remove('attack'), 650);
+});
+
+/* ---------- КОНСТРУКТОР ---------- */
+const state = {
+  grade: 'для средних классов',
+  topic: '«Контраст тёплых и холодных цветов»',
+  format: 'цель, инструкция для ученика и 3 критерия оценки'
+};
+const preview = document.getElementById('c-preview');
+
+function renderPrompt() {
+  preview.innerHTML =
+    'Составь задание по теме <span class="ph">' + state.topic + '</span> ' +
+    state.grade + ': <span class="ph">' + state.format + '</span>.';
+}
+
+document.querySelectorAll('.c-row').forEach(row => {
+  const group = row.dataset.group;
+  row.querySelectorAll('.c-opt').forEach(btn => {
+    btn.addEventListener('click', () => {
+      row.querySelectorAll('.c-opt').forEach(b => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      state[group] = btn.dataset.val;
+      renderPrompt();
+    });
+  });
+});
+
+function randomizePrompt() {
+  ['grade', 'topic', 'format'].forEach(g => {
+    const row = document.querySelector('.c-row[data-group="' + g + '"]');
+    const opts = [...row.querySelectorAll('.c-opt')];
+    const pick = opts[Math.floor(Math.random() * opts.length)];
+    opts.forEach(b => b.classList.remove('is-active'));
+    pick.classList.add('is-active');
+    state[g] = pick.dataset.val;
+  });
+  renderPrompt();
+}
+
+async function copyPrompt(btn) {
+  const text = preview.innerText.trim();
+  try {
+    await navigator.clipboard.writeText(text);
+    const old = btn.textContent;
+    btn.textContent = '✓ Скопировано';
+    showToast('Промпт в буфере. Вставляйте в чат.');
+    setTimeout(() => btn.textContent = old, 1500);
+  } catch (e) {
+    showToast('Не удалось скопировать. Выделите текст вручную.');
+  }
+}
+
+renderPrompt();
+
+/* ---------- FLIP CARDS ---------- */
+document.querySelectorAll('.flip').forEach(card => {
+  const toggle = () => card.classList.toggle('is-flipped');
+  card.addEventListener('click', toggle);
+  card.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+  });
+});
+
+/* ---------- NAV ACTIVE ---------- */
+const navLinks = [...document.querySelectorAll('#nav a')];
+const sections = navLinks.map(a => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (en.isIntersecting) {
+      navLinks.forEach(a => a.classList.toggle('is-active', a.getAttribute('href') === '#' + en.target.id));
+    }
+  });
+}, { rootMargin: '-40% 0px -55% 0px' });
+sections.forEach(s => obs.observe(s));
+
+/* ---------- COPY LINK ---------- */
+async function copyLink(btn) {
+  try {
+    await navigator.clipboard.writeText(window.location.href);
+    const old = btn.textContent;
+    btn.textContent = '✓ Скопировано';
+    setTimeout(() => btn.textContent = old, 1500);
+  } catch (e) {
+    showToast('Скопируйте адрес из строки браузера.');
+  }
+}
+
+/* ---------- TOAST ---------- */
+function showToast(msg) {
+  const stack = document.getElementById('toast-stack');
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.textContent = msg;
+  stack.appendChild(t);
+  setTimeout(() => t.remove(), 4200);
+}
+
+/* ---------- QR ---------- */
+(function initQr() {
+  const box = document.getElementById('qr-box');
+  const urlEl = document.getElementById('page-url');
+  const url = window.location.href;
+  if (urlEl) urlEl.textContent = url;
+  if (window.location.protocol === 'file:') {
+    box.innerHTML = '<div class="qr-warning">Открыто как локальный файл. Опубликуйте по https:// — QR заработает.</div>';
+    return;
+  }
+  if (typeof QRCode !== 'undefined') {
+    box.innerHTML = '';
+    new QRCode(box, { text: url, width: 180, height: 180, colorDark: '#1c1b1a', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.H });
+  } else {
+    box.innerHTML = '<img alt="QR" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=' + encodeURIComponent(url) + '">';
+  }
+})();
+</script>
+</body>
+</html>
